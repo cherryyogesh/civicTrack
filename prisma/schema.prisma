@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model District {
+  id             String         @id @default(uuid())
+  name           String
+  stateName      String         @default("Andhra Pradesh")
+  code           String         @unique
+  municipalities Municipality[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model Municipality {
+  id          String       @id @default(uuid())
+  name        String
+  districtId  String
+  district    District     @relation(fields: [districtId], references: [id])
+  code        String       @unique
+  wards       Ward[]
+  departments Department[]
+  users       User[]
+  complaints  Complaint[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Ward {
+  id             String       @id @default(uuid())
+  wardNumber     Int
+  name           String
+  municipalityId String
+  municipality   Municipality @relation(fields: [municipalityId], references: [id])
+  polygonBounds  String? // Stored boundary coordinates JSON
+  complaints     Complaint[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Department {
+  id             String       @id @default(uuid())
+  name           String
+  code           String
+  municipalityId String
+  municipality   Municipality @relation(fields: [municipalityId], references: [id])
+  users          User[]
+  complaints     Complaint[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model User {
+  id             String        @id @default(uuid())
+  email          String        @unique
+  employeeId     String?       @unique
+  passwordHash   String
+  name           String
+  role           String        // CITIZEN, FIELD_EMPLOYEE, MUNICIPAL_HEAD, STATE_ADMIN, SYSTEM_ADMIN
+  phone          String?
+  municipalityId String?
+  municipality   Municipality? @relation(fields: [municipalityId], references: [id])
+  departmentId   String?
+  department     Department?   @relation(fields: [departmentId], references: [id])
+  assignedWork   Complaint[]   @relation("AssignedEmployee")
+  workUpdates    WorkUpdate[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model ComplaintCategory {
+  id              String      @id @default(uuid())
+  code            String      @unique
+  name            String
+  nameTelugu      String?
+  icon            String      @default("AlertCircle")
+  defaultSlaHours Int         @default(48)
+  complaints      Complaint[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Complaint {
+  id                 String              @id @default(uuid())
+  publicTrackingCode String              @unique
+  categoryId         String
+  category           ComplaintCategory   @relation(fields: [categoryId], references: [id])
+  status             String              @default("REGISTERED") // REGISTERED, FORWARDED, ASSIGNED, IN_PROGRESS, COMPLETION_SUBMITTED, UNDER_VERIFICATION, RESOLVED, REOPENED, CLOSED, ROUTING_REVIEW_REQUIRED
+  priority           String              @default("MEDIUM")     // LOW, MEDIUM, HIGH, CRITICAL, EMERGENCY
+  description        String?
+  photoUrl           String
+  latitude           Float
+  longitude          Float
+  accuracy           Float?
+  addressText        String?
+  municipalityId     String?
+  municipality       Municipality?       @relation(fields: [municipalityId], references: [id])
+  wardId             String?
+  ward               Ward?               @relation(fields: [wardId], references: [id])
+  departmentId       String?
+  department         Department?         @relation(fields: [departmentId], references: [id])
+  assignedEmployeeId String?
+  assignedEmployee   User?               @relation("AssignedEmployee", fields: [assignedEmployeeId], references: [id])
+  slaHours           Int                 @default(48)
+  deadline           DateTime
+  slaStatus          String              @default("ON_TIME")    // ON_TIME, APPROACHING_DEADLINE, OVERDUE, ESCALATED
+  isDuplicate        Boolean             @default(false)
+  parentComplaintId  String?
+  isRecurring        Boolean             @default(false)
+  workUpdates        WorkUpdate[]
+  verifications      CitizenVerification[]
+  escalations        Escalation[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@index([publicTrackingCode])
+  @@index([status])
+  @@index([municipalityId])
+  @@index([wardId])
+  @@index([assignedEmployeeId])
+  @@index([createdAt])
+}
+
+model WorkUpdate {
+  id           String    @id @default(uuid())
+  complaintId  String
+  complaint    Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  employeeId   String
+  employee     User      @relation(fields: [employeeId], references: [id])
+  status       String
+  notes        String?
+  photoUrl     String?
+  evidenceHash String? // Cryptographic SHA-256 hash of file
+  createdAt    DateTime  @default(now())
+}
+
+model CitizenVerification {
+  id              String    @id @default(uuid())
+  complaintId     String
+  complaint       Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  isResolved      Boolean
+  rejectionReason String?
+  photoUrl        String?
+  rating          Int? // 1 to 5 stars
+  feedback        String?
+  createdAt       DateTime  @default(now())
+}
+
+model Escalation {
+  id            String    @id @default(uuid())
+  complaintId   String
+  complaint     Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  level         Int       @default(1)
+  triggerReason String
+  recipientRole String
+  status        String    @default("ACTIVE")
+  createdAt     DateTime  @default(now())
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  actorId      String?
+  actorRole    String
+  action       String
+  entity       String
+  entityId     String?
+  metadataJson String?
+  createdAt    DateTime @default(now())
+}
+
+model SystemSetting {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
