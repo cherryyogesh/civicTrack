@@ -47,30 +47,30 @@ export default function HomePage() {
 
   return (
     <div className="space-y-10 pb-8 bg-white">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-700 via-indigo-800 to-slate-900 border border-blue-600 p-8 sm:p-12 shadow-xl text-white">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      {/* Hero Section - Pure White Banner */}
+      <section className="relative overflow-hidden rounded-2xl bg-white border border-slate-200 p-8 sm:p-12 shadow-md text-slate-900">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-50/60 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 max-w-3xl space-y-6">
-          <div className="inline-flex items-center space-x-2 bg-white/10 text-amber-300 border border-amber-300/40 px-3.5 py-1.5 rounded-full text-xs font-bold backdrop-blur-md">
-            <ShieldCheck className="w-4 h-4" />
+          <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-800 border border-blue-200 px-3.5 py-1.5 rounded-full text-xs font-bold">
+            <ShieldCheck className="w-4 h-4 text-blue-600" />
             <span>{t.heroBanner}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
             {t.heroTitle1} <br />
-            <span className="bg-gradient-to-r from-amber-300 via-amber-200 to-yellow-100 bg-clip-text text-transparent">
+            <span className="text-blue-700">
               {t.heroTitle2}
             </span>
           </h1>
 
-          <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
             {t.heroDesc}
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
             <Link
               href="/complaint"
-              className="flex items-center justify-center space-x-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm"
+              className="flex items-center justify-center space-x-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-md transition-all text-sm"
             >
               <FilePlus className="w-5 h-5" />
               <span>{t.btnLodge}</span>
@@ -78,9 +78,9 @@ export default function HomePage() {
 
             <Link
               href="/track"
-              className="flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold px-6 py-3.5 rounded-xl transition-all text-sm backdrop-blur-md"
+              className="flex items-center justify-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-6 py-3.5 rounded-xl transition-all text-sm shadow-sm"
             >
-              <Search className="w-4 h-4 text-amber-300" />
+              <Search className="w-4 h-4 text-blue-600" />
               <span>{t.btnTrack}</span>
             </Link>
           </div>
@@ -100,11 +100,11 @@ export default function HomePage() {
               value={trackingInput}
               onChange={(e) => setTrackingInput(e.target.value)}
               placeholder={t.trackPlaceholder}
-              className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 font-mono"
+              className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 font-mono font-bold"
             />
             <button
               type="submit"
-              className="bg-gov-navy hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-bold text-sm transition-colors flex items-center justify-center space-x-2 shadow"
+              className="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-extrabold text-sm transition-colors flex items-center justify-center space-x-2 shadow"
             >
               <span>{t.btnSearchStatus}</span>
               <ArrowRight className="w-4 h-4 text-amber-400" />
@@ -144,7 +144,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How CivicTrack Works */}
+      {/* How CivicTrack Operates */}
       <section className="bg-white border border-slate-200 rounded-2xl p-8 space-y-6 shadow-sm">
         <div className="text-center max-w-2xl mx-auto space-y-1">
           <h2 className="text-xl font-extrabold text-slate-900">{t.howItWorksTitle}</h2>
