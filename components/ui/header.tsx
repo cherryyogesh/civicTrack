@@ -13,7 +13,7 @@ export default function Header() {
   return (
     <header className="bg-white text-slate-900 border-b border-slate-200 shadow-sm sticky top-0 z-50">
       {/* Top Banner */}
-      <div className="bg-slate-100 py-1.5 px-4 text-xs font-medium text-slate-700 flex justify-between items-center border-b border-slate-200">
+      <div className="bg-white py-1.5 px-4 text-xs font-medium text-slate-700 flex justify-between items-center border-b border-slate-200">
         <div className="flex items-center space-x-2">
           <span className="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
           <span className="font-bold text-slate-900">{t.stateGov}</span>

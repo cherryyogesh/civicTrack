@@ -6,7 +6,7 @@
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-html, body {
+html, body, main, #root, #__next {
   background-color: #ffffff !important;
   color: #0f172a !important;
   font-family: var(--font-sans);
